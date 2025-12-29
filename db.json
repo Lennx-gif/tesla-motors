@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Tesla User",
+      "email": "test@example.com",
+      "password": "password123",
+      "isVerified": true,
+      "balances": {
+        "whatsapp": 1250.50,
+        "deposit": 2500.00,
+        "cashback": 150.25,
+        "account": 5000.00,
+        "netEarnings": 8900.75
+      }
+    }
+  ]
+}

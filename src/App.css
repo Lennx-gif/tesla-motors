@@ -1,0 +1,145 @@
+/* Tesla Dashboard App Styles */
+/* Requirements: 1.5, 5.2, 5.3 */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: var(--tesla-gradient-dark);
+  font-family: var(--tesla-font-family);
+  color: white;
+}
+
+/* Tesla Logo Animation */
+.tesla-logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter var(--tesla-transition-normal);
+}
+
+.tesla-logo:hover {
+  filter: drop-shadow(0 0 2em var(--tesla-red-primary));
+}
+
+.tesla-logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+/* Tesla Brand Animations */
+@keyframes tesla-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tesla-logo-animated {
+    animation: tesla-logo-spin infinite 20s linear;
+  }
+}
+
+/* Tesla Card Styles Override */
+.tesla-app-card {
+  background: var(--tesla-gradient-card);
+  border: 1px solid var(--tesla-gray-700);
+  border-radius: var(--tesla-radius-xl);
+  padding: var(--tesla-spacing-xl);
+  box-shadow: var(--tesla-shadow-lg);
+  transition: all var(--tesla-transition-normal);
+}
+
+.tesla-app-card:hover {
+  box-shadow: var(--tesla-shadow-xl);
+  transform: translateY(-2px);
+}
+
+/* Tesla Text Styles */
+.tesla-text-primary {
+  color: var(--tesla-red-primary);
+  font-weight: 600;
+}
+
+.tesla-text-secondary {
+  color: var(--tesla-blue-primary);
+  font-weight: 500;
+}
+
+.tesla-text-muted {
+  color: var(--tesla-gray-400);
+}
+
+/* Tesla Interactive Elements */
+.tesla-interactive {
+  cursor: pointer;
+  transition: all var(--tesla-transition-fast);
+  border-radius: var(--tesla-radius-md);
+  padding: var(--tesla-spacing-sm);
+}
+
+.tesla-interactive:hover {
+  background: var(--tesla-gray-700);
+  transform: translateY(-1px);
+}
+
+.tesla-interactive:active {
+  transform: translateY(0);
+  background: var(--tesla-gray-600);
+}
+
+/* Tesla Focus Styles for Accessibility */
+.tesla-focus-visible:focus-visible {
+  outline: 2px solid var(--tesla-red-primary);
+  outline-offset: 2px;
+}
+
+/* Tesla Loading States */
+.tesla-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.tesla-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid var(--tesla-gray-600);
+  border-top: 2px solid var(--tesla-red-primary);
+  border-radius: 50%;
+  animation: tesla-spin 1s linear infinite;
+}
+
+/* Tesla Responsive Utilities */
+@media (max-width: 767px) {
+  #root {
+    padding: 0;
+  }
+  
+  .tesla-mobile-padding {
+    padding: var(--tesla-spacing-md);
+  }
+  
+  .tesla-mobile-text-center {
+    text-align: center;
+  }
+}
+
+/* Tesla Print Styles */
+@media print {
+  #root {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .tesla-no-print {
+    display: none !important;
+  }
+}
